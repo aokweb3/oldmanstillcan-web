@@ -1,1374 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OLDMANSTILLCAN</title>
-  <meta name="description" content="Life is movement. Stillness is death. A longevity lifestyle brand for people who refuse to quit." />
-  <meta property="og:title" content="OLDMANSTILLCAN" />
-  <meta property="og:description" content="Life is movement. Stillness is death. Train For Life." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://oldmanstillcan.com" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --omsc-blood:     #CC1A1A;
-      --omsc-black:     #0A0A0A;
-      --omsc-coal:      #0A0A0A;
-      --omsc-iron:      #1A1A1A;
-      --omsc-steel:     #2A2A2A;
-      --omsc-chalk:     #F0EEEB;
-      --omsc-ash:       #6B6560;
-      --omsc-ember:     #E84430;
-      --omsc-bone:      #D4CFC8;
-      --omsc-rust:      #8B3A2A;
-      --omsc-smoke:     #3A3632;
-      --omsc-gold:      #C9A84C;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    html, body {
-      height: 100%;
-      background-color: var(--omsc-coal);
-      color: var(--omsc-chalk);
-      font-family: 'Barlow', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      position: relative;
-    }
-
-    /* ── Noise/Grain Overlay ── */
-    body::after {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 256px 256px;
-    }
-
-    /* ── Scroll Reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── Nav ── */
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2.5rem;
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--omsc-iron);
-      transition: padding 0.3s ease, background 0.3s ease;
-    }
-
-    .nav.scrolled {
-      padding: 0.625rem 2.5rem;
-      background: rgba(10,10,10,0.97);
-    }
-
-    .nav-brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.15em;
-      color: #fff;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .nav-brand:hover {
-      opacity: 0.8;
-    }
-
-    .nav-brand span {
-      color: var(--omsc-blood);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--omsc-ash);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--omsc-blood);
-      transition: width 0.25s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--omsc-chalk);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* ── Hero ── */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0 2rem;
-      text-align: center;
-      min-height: 100vh;
-      position: relative;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1px;
-      height: 80px;
-      background: linear-gradient(to bottom, transparent, var(--omsc-steel));
-    }
-
-    .brand-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 7rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-      color: #ffffff;
-      line-height: 0.95;
-    }
-
-    .brand-name span {
-      color: var(--omsc-blood);
-    }
-
-    .maxim {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--omsc-ash);
-      margin-bottom: 2.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .rotating-quote {
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--omsc-bone);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-      min-height: 3em;
-      opacity: 1;
-      transition: opacity 0.6s ease;
-      font-style: italic;
-    }
-
-    .rotating-quote.fade-out {
-      opacity: 0;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--omsc-ash);
-      max-width: 480px;
-      line-height: 1.7;
-      margin-bottom: 3rem;
-    }
-
-    .hero-divider {
-      width: 48px;
-      height: 2px;
-      background-color: var(--omsc-blood);
-    }
-
-    /* ── Section Common ── */
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--omsc-blood);
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.5rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--omsc-chalk);
-      line-height: 1;
-    }
-
-    .section-rule {
-      width: 40px;
-      height: 2px;
-      background-color: var(--omsc-blood);
-      margin: 1.5rem auto 0;
-    }
-
-    /* ── Aces ── */
-    .aces {
-      padding: 8rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .aces-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .ace-card {
-      background: var(--omsc-iron);
-      border: 1px solid var(--omsc-steel);
-      border-radius: 4px;
-      padding: 2rem 2rem 1.75rem;
-      position: relative;
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-      overflow: hidden;
-    }
-
-    .ace-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 0;
-      transition: height 0.4s ease;
-    }
-
-    .ace-card:hover {
-      border-color: var(--omsc-steel);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-
-    .ace-card:hover::before {
-      height: 100%;
-    }
-
-    /* Suit-specific accent colors */
-    .ace-card--clubs::before { background: var(--omsc-chalk); }
-    .ace-card--clubs:hover { border-color: rgba(240,238,235,0.2); }
-    .ace-card--diamonds::before { background: var(--omsc-blood); }
-    .ace-card--diamonds:hover { border-color: rgba(204,26,26,0.3); }
-    .ace-card--spades::before { background: var(--omsc-bone); }
-    .ace-card--spades:hover { border-color: rgba(212,207,200,0.2); }
-    .ace-card--hearts::before { background: var(--omsc-ember); }
-    .ace-card--hearts:hover { border-color: rgba(232,68,48,0.3); }
-
-    .ace-suit {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
-      line-height: 1;
-    }
-
-    .ace-card--clubs .ace-suit { color: var(--omsc-chalk); }
-    .ace-card--diamonds .ace-suit { color: var(--omsc-blood); }
-    .ace-card--spades .ace-suit { color: var(--omsc-bone); }
-    .ace-card--hearts .ace-suit { color: var(--omsc-ember); }
-
-    .ace-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 0.75rem;
-    }
-
-    .ace-commandments {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 1.25rem;
-    }
-
-    .ace-commandments li {
-      font-size: 0.85rem;
-      color: var(--omsc-bone);
-      line-height: 1.9;
-      padding-left: 0.75rem;
-      position: relative;
-    }
-
-    .ace-commandments li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65em;
-      width: 3px;
-      height: 3px;
-      background: var(--omsc-ash);
-      border-radius: 0;
-    }
-
-    .ace-line {
-      font-size: 0.85rem;
-      color: var(--omsc-blood);
-      font-style: italic;
-    }
-
-    /* ── Belief (full-width break) ── */
-    .belief {
-      padding: 6rem 2rem;
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .belief::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 2px;
-      background: var(--omsc-blood);
-    }
-
-    .belief-quote {
-      font-family: 'Barlow', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: #ffffff;
-      font-style: italic;
-      margin-bottom: 1.5rem;
-      line-height: 1.75;
-    }
-
-    .belief-rule {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: var(--omsc-ash);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    /* ── Voice ── */
-    .voice-section {
-      padding: 6rem 2rem 8rem;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .voice-quote {
-      font-size: 0.95rem;
-      color: var(--omsc-chalk);
-      line-height: 1.8;
-      margin-bottom: 0;
-      padding: 1.25rem 1.75rem;
-      border-left: 2px solid var(--omsc-steel);
-      text-align: left;
-      transition: border-color 0.3s ease, background 0.3s ease;
-      position: relative;
-    }
-
-    .voice-quote:hover {
-      border-left-color: var(--omsc-blood);
-      background: rgba(26,26,26,0.5);
-    }
-
-    .voice-quote + .voice-quote {
-      margin-top: 0.5rem;
-    }
-
-    /* ── About / Origin ── */
-    .about {
-      padding: 8rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .about-intro {
-      font-size: 1.05rem;
-      color: var(--omsc-chalk);
-      line-height: 1.85;
-      margin-bottom: 3rem;
-      text-align: center;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .about-card {
-      background: var(--omsc-iron);
-      border: 1px solid var(--omsc-steel);
-      border-radius: 4px;
-      padding: 2rem;
-      transition: border-color 0.3s ease;
-    }
-
-    .about-card:hover {
-      border-color: var(--omsc-smoke);
-    }
-
-    .about-card-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.15rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--omsc-blood);
-      margin-bottom: 0.75rem;
-    }
-
-    .about-card p, .about-card li {
-      font-size: 0.9rem;
-      color: var(--omsc-bone);
-      line-height: 1.75;
-    }
-
-    .about-card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .about-card li {
-      padding: 0.25rem 0;
-      padding-left: 0.75rem;
-      position: relative;
-    }
-
-    .about-card li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.7em;
-      width: 3px;
-      height: 3px;
-      background: var(--omsc-rust);
-    }
-
-    .origin-block {
-      border-left: 2px solid var(--omsc-rust);
-      padding: 1.5rem 2rem;
-      margin-bottom: 1.5rem;
-      background: rgba(26,26,26,0.4);
-      border-radius: 0 4px 4px 0;
-      transition: border-color 0.3s ease, background 0.3s ease;
-    }
-
-    .origin-block:hover {
-      border-left-color: var(--omsc-blood);
-      background: rgba(26,26,26,0.7);
-    }
-
-    .origin-block p {
-      font-size: 0.9rem;
-      color: var(--omsc-bone);
-      line-height: 1.8;
-      margin-bottom: 0.75rem;
-    }
-
-    .origin-block p:last-child {
-      margin-bottom: 0;
-    }
-
-    .origin-block strong {
-      color: var(--omsc-chalk);
-    }
-
-    .origin-note {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--omsc-ash);
-      text-align: center;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 3rem;
-    }
-
-    /* ── Philosophy ── */
-    .philosophy {
-      padding: 8rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .philosophy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .framework-block {
-      background: var(--omsc-iron);
-      border: 1px solid var(--omsc-steel);
-      border-radius: 4px;
-      padding: 2rem;
-    }
-
-    .framework-block--full {
-      grid-column: 1 / -1;
-    }
-
-    .framework-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 0.25rem;
-    }
-
-    .framework-sub {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--omsc-blood);
-      margin-bottom: 1rem;
-    }
-
-    .framework-desc {
-      font-size: 0.9rem;
-      color: var(--omsc-bone);
-      line-height: 1.75;
-      margin-bottom: 1.5rem;
-    }
-
-    .framework-desc:last-child {
-      margin-bottom: 0;
-    }
-
-    .framework-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .framework-table th {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--omsc-ash);
-      text-align: left;
-      padding: 0.5rem 1rem 0.5rem 0;
-      border-bottom: 1px solid var(--omsc-steel);
-    }
-
-    .framework-table td {
-      font-size: 0.85rem;
-      color: var(--omsc-bone);
-      padding: 0.65rem 1rem 0.65rem 0;
-      border-bottom: 1px solid rgba(42,42,42,0.5);
-      vertical-align: top;
-      line-height: 1.6;
-    }
-
-    .framework-table td:first-child {
-      color: var(--omsc-blood);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.1em;
-      width: 48px;
-    }
-
-    .philosophy-pullquote {
-      text-align: center;
-      font-size: 1.15rem;
-      color: var(--omsc-chalk);
-      font-style: italic;
-      line-height: 1.75;
-      max-width: 560px;
-      margin: 0 auto 4rem;
-      padding: 2.5rem 0;
-      position: relative;
-    }
-
-    .philosophy-pullquote::before,
-    .philosophy-pullquote::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 1px;
-      background: var(--omsc-rust);
-    }
-
-    .philosophy-pullquote::before {
-      top: 0;
-    }
-
-    .philosophy-pullquote::after {
-      bottom: 0;
-    }
-
-    /* Laws section */
-    .laws-section {
-      margin-bottom: 4rem;
-    }
-
-    .laws-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .laws-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .law-block {
-      padding: 1.5rem;
-      border-left: 2px solid var(--omsc-steel);
-      transition: border-color 0.3s ease;
-    }
-
-    .law-block:hover {
-      border-left-color: var(--omsc-blood);
-    }
-
-    .law-number {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--omsc-blood);
-      margin-bottom: 0.25rem;
-    }
-
-    .law-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.1em;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .law-desc {
-      font-size: 0.85rem;
-      color: var(--omsc-bone);
-      line-height: 1.75;
-    }
-
-    /* Bottom philosophy blocks */
-    .philosophy-bottom {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .philosophy-bottom .framework-block {
-      background: transparent;
-      border: 1px solid var(--omsc-steel);
-      border-left: 2px solid var(--omsc-blood);
-      border-radius: 0 4px 4px 0;
-    }
-
-    .philosophy-closer {
-      text-align: center;
-      margin-top: 4rem;
-    }
-
-    /* ── Products ── */
-    .products {
-      padding: 8rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .product-card {
-      background: var(--omsc-iron);
-      border: 1px solid var(--omsc-steel);
-      border-radius: 4px;
-      padding: 2.5rem 1.75rem 2rem;
-      text-align: center;
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-
-    .product-card:hover {
-      border-color: var(--omsc-smoke);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-
-    .product-icon {
-      font-size: 2.25rem;
-      margin-bottom: 1rem;
-      color: var(--omsc-blood);
-    }
-
-    .product-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .product-desc {
-      font-size: 0.8rem;
-      color: var(--omsc-ash);
-      line-height: 1.65;
-    }
-
-    .product-status {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-top: 1rem;
-      display: inline-block;
-      padding: 0.3rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    .status-live {
-      color: var(--omsc-blood);
-      border: 1px solid var(--omsc-blood);
-    }
-
-    .status-building {
-      color: var(--omsc-ash);
-      border: 1px solid var(--omsc-steel);
-    }
-
-    .franchise-block {
-      text-align: center;
-      padding: 2.5rem 2rem;
-      border: 1px solid var(--omsc-steel);
-      border-radius: 4px;
-      background: var(--omsc-iron);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .franchise-block::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--omsc-blood);
-    }
-
-    .franchise-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.1em;
-      color: #fff;
-      margin-bottom: 0.75rem;
-    }
-
-    .franchise-desc {
-      font-size: 0.9rem;
-      color: var(--omsc-bone);
-      line-height: 1.7;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* ── CTA ── */
-    .cta {
-      padding: 4rem 2rem 6rem;
-      text-align: center;
-    }
-
-    .cta-link {
-      display: inline-block;
-      padding: 0.875rem 2.25rem;
-      border: 1px solid var(--omsc-blood);
-      color: var(--omsc-blood);
-      text-decoration: none;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      transition: all 0.25s ease;
-      margin: 0 0.5rem;
-      border-radius: 2px;
-      position: relative;
-    }
-
-    .cta-link:hover {
-      background-color: var(--omsc-blood);
-      color: var(--omsc-coal);
-    }
-
-    /* ── Footer ── */
-    .footer {
-      padding: 4rem 2rem 3rem;
-      text-align: center;
-      margin-top: auto;
-      border-top: 1px solid var(--omsc-iron);
-      position: relative;
-    }
-
-    .footer-brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.75rem;
-      letter-spacing: 0.15em;
-      color: var(--omsc-steel);
-      margin-bottom: 1.5rem;
-    }
-
-    .footer-brand span {
-      color: var(--omsc-rust);
-    }
-
-    .signoff {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--omsc-ash);
-      margin-bottom: 2rem;
-    }
-
-    .footer-links {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      color: var(--omsc-smoke);
-      text-transform: uppercase;
-    }
-
-    .footer-links a {
-      color: var(--omsc-smoke);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--omsc-blood);
-    }
-
-    .footer-copy {
-      font-size: 0.7rem;
-      color: var(--omsc-steel);
-      margin-top: 2rem;
-      letter-spacing: 0.05em;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .brand-name {
-        font-size: 3.5rem;
-        letter-spacing: 0.12em;
-      }
-      .hero {
-        padding: 0 1.5rem;
-      }
-      .aces-grid {
-        grid-template-columns: 1fr;
-      }
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .products-grid {
-        grid-template-columns: 1fr;
-      }
-      .philosophy-grid {
-        grid-template-columns: 1fr;
-      }
-      .laws-grid {
-        grid-template-columns: 1fr;
-      }
-      .philosophy-bottom {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        gap: 1rem;
-      }
-      .nav-links a {
-        font-size: 0.6rem;
-      }
-      .section-title {
-        font-size: 2rem;
-      }
-      .aces, .about, .philosophy, .products {
-        padding: 5rem 1.5rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .brand-name {
-        font-size: 2.5rem;
-      }
-      .nav {
-        padding: 0.75rem 1rem;
-      }
-      .nav.scrolled {
-        padding: 0.5rem 1rem;
-      }
-      .nav-brand {
-        font-size: 1rem;
-      }
-      .maxim {
-        font-size: 0.9rem;
-        letter-spacing: 0.15em;
-      }
-    }
-  </style>
+  <meta name="description" content="Life is Movement; Stillness is Death. Draw an Ace and put the OMSC Code into practice.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OLDMANSTILLCAN">
+  <meta property="og:description" content="Life is Movement; Stillness is Death. Draw an Ace and put the OMSC Code into practice.">
+  <meta property="og:url" content="https://oldmanstillcan.com/">
+  <!-- Share images need a full web address. This one works once og-card.png is live on the domain. -->
+  <meta property="og:image" content="https://oldmanstillcan.com/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OLDMANSTILLCAN. Life is Movement; Stillness is Death.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@oldmanstillcan">
+  <meta name="twitter:title" content="OLDMANSTILLCAN">
+  <meta name="twitter:description" content="Life is Movement; Stillness is Death. Draw an Ace and put the OMSC Code into practice.">
+  <meta name="twitter:image" content="https://oldmanstillcan.com/og-card.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23CC1A1A'/%3E%3Cpath transform='translate(16 14) scale(.68)' fill='%23F0EEEB' d='M50 6C58 24 90 40 90 62C90 75 80 82 70 82C62 82 56 78 53 72C54 82 58 90 64 95H36C42 90 46 82 47 72C44 78 38 82 30 82C20 82 10 75 10 62C10 40 42 24 50 6Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <symbol id="club" viewBox="0 0 100 100"><circle cx="50" cy="28" r="20"/><circle cx="28" cy="56" r="20"/><circle cx="72" cy="56" r="20"/><circle cx="50" cy="50" r="10"/><path d="M46 52C46 76 42 88 35 95H65C58 88 54 76 54 52Z"/></symbol>
+    <symbol id="diamond" viewBox="0 0 100 100"><path d="M50 4C58 22 70 38 86 50C70 62 58 78 50 96C42 78 30 62 14 50C30 38 42 22 50 4Z"/></symbol>
+    <symbol id="spade" viewBox="0 0 100 100"><path d="M50 6C58 24 90 40 90 62C90 75 80 82 70 82C62 82 56 78 53 72C54 82 58 90 64 95H36C42 90 46 82 47 72C44 78 38 82 30 82C20 82 10 75 10 62C10 40 42 24 50 6Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 100 100"><path d="M50 92C20 66 8 50 8 33C8 18 18 9 29 9C39 9 46 15 50 25C54 15 61 9 71 9C82 9 92 18 92 33C92 50 80 66 50 92Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="top">
+    <a class="brand" href="index.html" aria-label="OLDMANSTILLCAN, home">OLDMAN<span>STILL</span>CAN</a>
+    <nav aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="philosophy.html">Philosophy</a>
+    </nav>
+  </header>
 
-  <!-- Nav -->
-  <nav class="nav" id="nav">
-    <a href="#" class="nav-brand">OLDMAN<span>STILL</span>CAN</a>
-    <ul class="nav-links">
-      <li><a href="#aces">The Code</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#philosophy">Philosophy</a></li>
-      <li><a href="#products">Build</a></li>
-      <li><a href="tfl.html">TFL</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <h1 class="brand-name">OLDMAN<span>STILL</span>CAN</h1>
-    <p class="maxim">Life is movement. Stillness is death.</p>
-    <p class="rotating-quote" id="rotating-quote">Didn't feel like training today. Trained anyway. That's the whole system.</p>
-    <p class="subtitle">A brand for people who refuse to quit. Not inspirational content. Not motivational posters. Just the honest account of someone still in it.</p>
-    <div class="hero-divider"></div>
-  </section>
-
-  <!-- 4 Aces -->
-  <section class="aces" id="aces">
-    <div class="section-header reveal">
-      <span class="section-label">The Code</span>
-      <h2 class="section-title">The Four Aces</h2>
-      <div class="section-rule"></div>
-    </div>
-    <div class="aces-grid">
-
-      <div class="ace-card ace-card--clubs reveal">
-        <div class="ace-suit">&clubs;</div>
-        <h3 class="ace-name">Movement</h3>
-        <ul class="ace-commandments">
-          <li>Thou shalt not commit stillness.</li>
-          <li>Thou shalt maintain a state of readiness.</li>
-        </ul>
-        <p class="ace-line">Life is movement.</p>
-      </div>
-
-      <div class="ace-card ace-card--diamonds reveal">
-        <div class="ace-suit">&diams;</div>
-        <h3 class="ace-name">Discipline</h3>
-        <ul class="ace-commandments">
-          <li>Thou shalt pursue discipline, not excuses.</li>
-          <li>Thou shalt not skip leg day.</li>
-          <li>Thou shalt not skip thy morning caffeine.</li>
-        </ul>
-        <p class="ace-line">Rise. Grind. Shine.</p>
-      </div>
-
-      <div class="ace-card ace-card--spades reveal">
-        <div class="ace-suit">&spades;</div>
-        <h3 class="ace-name">Resilience</h3>
-        <ul class="ace-commandments">
-          <li>Thou shalt endure setbacks and doubt.</li>
-          <li>Thou shalt honor the war within.</li>
-        </ul>
-        <p class="ace-line">"Higher consciousness through harder contact." — Marc Denny, Dog Brothers</p>
-      </div>
-
-      <div class="ace-card ace-card--hearts reveal">
-        <div class="ace-suit">&hearts;</div>
-        <h3 class="ace-name">Transformation</h3>
-        <ul class="ace-commandments">
-          <li>Thou shalt turn scars into strength.</li>
-          <li>Thou shalt not let age define thy limits.</li>
-          <li>Thou shalt lift others as thyself.</li>
-        </ul>
-        <p class="ace-line">"It's not the blood you spill. It's the blood you share." — Steal Big Steal Little</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Belief -->
-  <section class="belief reveal">
-    <p class="belief-quote">"Age is not a reason to stop. Not for training. Not for competing. Not for learning. Not for building. Not for anything."</p>
-    <p class="belief-rule">Apply the OMSC-GISTICS through self-leadership, not self-bullying.</p>
-  </section>
-
-  <!-- Voice -->
-  <section class="voice-section">
-    <div class="section-header reveal">
-      <span class="section-label">Raw. Honest. Earned.</span>
-      <h2 class="section-title">The Voice</h2>
-      <div class="section-rule"></div>
-    </div>
-    <div class="reveal">
-      <p class="voice-quote">Didn't feel like training today. Trained anyway. That's the whole system.</p>
-      <p class="voice-quote">The industry stopped talking to you at 40. The work didn't.</p>
-      <p class="voice-quote">Your fire doesn't need to be loud. It needs to stay lit.</p>
-      <p class="voice-quote">If Monday scares you, your purpose ain't big enough.</p>
-      <p class="voice-quote">In the space between what happens and what you choose to do next — that's where your power lives.</p>
-    </div>
-  </section>
-
-  <!-- About / Origin -->
-  <section class="about" id="about">
-    <div class="section-header reveal">
-      <span class="section-label">How It Started</span>
-      <h2 class="section-title">The Origin</h2>
-      <div class="section-rule"></div>
-    </div>
-
-    <p class="about-intro reveal">Before it was a brand, it was a conversation. Two friends looking for a mantra — something short enough to carry, strong enough to live by. Not a sentence. Not a slogan. Just one word that said everything. A reminder that no matter where you are in life, the goal is simple: be 1% better today than you were yesterday. Keep moving. OLDMANSTILLCAN.</p>
-
-    <div class="about-grid reveal">
-      <div class="about-card">
-        <h3 class="about-card-title">Maximus Peregrine</h3>
-        <p>Not a fictional character. The name Rob writes under publicly. The philosophy is real. The experience is real.</p>
-        <ul style="margin-top: 0.75rem;">
-          <li>Maximus — greatness and strength</li>
-          <li>Peregrine — the traveler, lifelong journey</li>
-          <li>OG StillCan. The Elder Flame.</li>
-        </ul>
-      </div>
-      <div class="about-card">
-        <h3 class="about-card-title">The Audience</h3>
-        <p>Not limited to any age. OMSC is a reminder to keep moving — at any stage, in any direction. Still training, competing, learning, building.</p>
-        <p style="margin-top: 0.75rem;">Moving water breeds life. Stagnant water decays. That's the whole philosophy.</p>
-      </div>
-    </div>
-
-    <div class="origin-block reveal">
-      <p><strong>The contrast that started it:</strong> Rob's father stopped moving after his mother passed. TV, stillness, rapid decline. Rob's mother-in-law stayed active, stayed in the world. Two people. Two choices. The difference wasn't genetics — it was whether they kept moving.</p>
-    </div>
-
-    <div class="origin-block reveal">
-      <p><strong>Kawika Bennett</strong> — Rob's closest friend. "Brother from another mother." Passed November 9, 2023, three days after his 49th birthday.</p>
-      <p>Their shared conclusion: "Stoicism is the best path. We cannot control others — we can control ourselves, so that we can be the best we can be regardless of the situation."</p>
-    </div>
-
-    <div class="origin-block reveal">
-      <p><strong>Cultural roots:</strong> Punk (Descendents, Misfits). Filipino Martial Arts. Stoicism (Marcus Aurelius, Epictetus, Seneca). "Don't make it more than it is, or less than it could be." — Kelly S. Worden, Natural Spirit International. Dog Brothers martial arts. "Walk as a warrior for all your days."</p>
-    </div>
-
-    <p class="origin-note reveal">The name stays. The name is the flag. The message is universal.</p>
-  </section>
-
-  <!-- Philosophy -->
-  <section class="philosophy" id="philosophy">
-    <div class="section-header reveal">
-      <span class="section-label">The System</span>
-      <h2 class="section-title">The Philosophy</h2>
-      <div class="section-rule"></div>
-    </div>
-
-    <!-- W.A.R. & G.R.I.T. side by side -->
-    <div class="philosophy-grid">
-      <div class="framework-block reveal">
-        <h3 class="framework-name">W.A.R.</h3>
-        <p class="framework-sub">Willpower &middot; Action &middot; Resilience</p>
-        <p class="framework-desc">The internal battle fought daily. Not a metaphor — the actual war. The one inside your head before you get up, before you train, before you show up when you don't want to.</p>
-        <table class="framework-table">
-          <tr><th>Letter</th><th>Meaning</th></tr>
-          <tr><td>W</td><td>Willpower — The decision to act before you feel ready.</td></tr>
-          <tr><td>A</td><td>Action — Movement is the answer. Life is movement.</td></tr>
-          <tr><td>R</td><td>Resilience — You don't just survive it — you keep fighting.</td></tr>
-        </table>
-      </div>
-
-      <div class="framework-block reveal">
-        <h3 class="framework-name">G.R.I.T.</h3>
-        <p class="framework-sub">Guts &middot; Resilience &middot; Integrity &middot; Tenacity</p>
-        <p class="framework-desc">The long game. Where W.A.R. is the daily internal battle, G.R.I.T. is the character that emerges from fighting it consistently.</p>
-        <table class="framework-table">
-          <tr><th>Letter</th><th>Meaning</th></tr>
-          <tr><td>G</td><td>Guts — The courage to show up when it's hard.</td></tr>
-          <tr><td>R</td><td>Resilience — You don't just survive it — you build from it.</td></tr>
-          <tr><td>I</td><td>Integrity — Do it right when nobody's watching.</td></tr>
-          <tr><td>T</td><td>Tenacity — Keep going after grit alone isn't enough.</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <p class="philosophy-pullquote reveal">"In the space between what happens and what you choose to do next — that's where your power lives. In that gap you become unshakable."</p>
-
-    <!-- Four Laws -->
-    <div class="laws-section reveal">
-      <h3 class="laws-title">The Four Laws of Self-Belief</h3>
-
-      <div class="laws-grid">
-        <div class="law-block">
-          <p class="law-number">Law 1</p>
-          <h4 class="law-title">Own the Voice in Your Head</h4>
-          <p class="law-desc">Self-leadership, not self-bullying. The goal is not to flatter or shame yourself. The goal is to build inner stability.</p>
+  <main id="main">
+    <!-- Hero + Draw an Ace -->
+    <section class="hero hero-draw wrap">
+      <div class="hero-copy">
+        <h1 aria-label="OLDMANSTILLCAN"><span aria-hidden="true">OLDMAN</span><span class="still" aria-hidden="true">STILL</span><span aria-hidden="true">CAN</span></h1>
+        <p class="motto">Life is Movement; Stillness is Death.</p>
+        <p class="opening">Didn’t feel like training today. Trained anyway. That’s the whole system.</p>
+        <div class="actions">
+          <button class="btn btn-main" id="draw" type="button">Draw an Ace <span aria-hidden="true">↗</span></button>
+          <a class="text-link" href="philosophy.html">Read the Philosophy <span aria-hidden="true">→</span></a>
         </div>
+        <p class="draw-result" id="draw-result" role="status" aria-live="polite"><span class="draw-hint">Four Aces. Draw one for today’s move.</span></p>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true">
+          <div class="fcard fcard-club" data-ace="club" style="--r:-24deg">
+            <div class="fcard-in">
+              <div class="fcard-face">
+                <span class="fcard-corner"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#club"/></svg></span>
+                <svg class="fcard-pip suit" viewBox="0 0 100 100"><use href="#club"/></svg>
+                <span class="fcard-name" data-name></span>
+                <span class="fcard-corner fcard-corner-b"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#club"/></svg></span>
+              </div>
+              <div class="fcard-back"><span>OM<b>S</b>C</span></div>
+            </div>
+          </div>
+          <div class="fcard fcard-diamond" data-ace="diamond" style="--r:-8deg">
+            <div class="fcard-in">
+              <div class="fcard-face">
+                <span class="fcard-corner"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#diamond"/></svg></span>
+                <svg class="fcard-pip suit" viewBox="0 0 100 100"><use href="#diamond"/></svg>
+                <span class="fcard-name" data-name></span>
+                <span class="fcard-corner fcard-corner-b"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#diamond"/></svg></span>
+              </div>
+              <div class="fcard-back"><span>OM<b>S</b>C</span></div>
+            </div>
+          </div>
+          <div class="fcard fcard-spade" data-ace="spade" style="--r:8deg">
+            <div class="fcard-in">
+              <div class="fcard-face">
+                <span class="fcard-corner"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#spade"/></svg></span>
+                <svg class="fcard-pip suit" viewBox="0 0 100 100"><use href="#spade"/></svg>
+                <span class="fcard-name" data-name></span>
+                <span class="fcard-corner fcard-corner-b"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#spade"/></svg></span>
+              </div>
+              <div class="fcard-back"><span>OM<b>S</b>C</span></div>
+            </div>
+          </div>
+          <div class="fcard fcard-heart" data-ace="heart" style="--r:24deg">
+            <div class="fcard-in">
+              <div class="fcard-face">
+                <span class="fcard-corner"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#heart"/></svg></span>
+                <svg class="fcard-pip suit" viewBox="0 0 100 100"><use href="#heart"/></svg>
+                <span class="fcard-name" data-name></span>
+                <span class="fcard-corner fcard-corner-b"><span>A</span><svg class="suit" viewBox="0 0 100 100"><use href="#heart"/></svg></span>
+              </div>
+              <div class="fcard-back"><span>OM<b>S</b>C</span></div>
+            </div>
+          </div>
+      </div>
+    </section>
 
-        <div class="law-block">
-          <p class="law-number">Law 2</p>
-          <h4 class="law-title">Choose Your Standards, Then Commit</h4>
-          <p class="law-desc">Self-belief is not born from praise. It is born from consistency. Choose your values deliberately — then return to them, especially when you fall short.</p>
-        </div>
-
-        <div class="law-block">
-          <p class="law-number">Law 3</p>
-          <h4 class="law-title">Stand Alone When Required</h4>
-          <p class="law-desc">There will be moments when you must act without support, continue without agreement, stay committed without applause.</p>
-        </div>
-
-        <div class="law-block">
-          <p class="law-number">Law 4</p>
-          <h4 class="law-title">Respect the Cycle of Effort</h4>
-          <p class="law-desc">Progress is built through rhythm. Effort repeated. Repetition forming habits. Habits shaping direction. The rhythm matters more than the volume.</p>
+    <!-- How It Started: compact teaser -->
+    <section class="started" id="started">
+      <div class="wrap started-row">
+        <h2 data-reveal>How It Started</h2>
+        <div data-reveal>
+          <p>Before it was a brand, it was a conversation between me and my closest friend, Kawika. We wanted something that represented us as we grew older: a mantra short enough to carry, strong enough to live by.</p>
+          <p class="started-link"><a href="about.html">Read the full story <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Systems + Trinity side by side -->
-    <div class="philosophy-bottom reveal">
-      <div class="framework-block">
-        <h3 class="framework-name">Systems Over Goals</h3>
-        <p class="framework-desc">A goal is the moon in the sky. A system is the path beneath your feet. Emotions cannot be trusted. Energy cannot be trusted. Motivation cannot be trusted. The only thing you can trust is structure.</p>
-        <p class="framework-desc" style="color: var(--omsc-blood); font-style: italic; margin-bottom: 0;">Your system is not measured by how many perfect days you have. It is measured by how quickly you return after missing one.</p>
+    <!-- Closing band: stay in motion -->
+    <section class="follow-band" id="follow">
+      <div class="wrap connect-grid">
+        <div data-reveal>
+          <h2>Stay in Motion</h2>
+          <p class="pen">Daily movement, training, and Stoic discipline—shared as it happens.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="https://x.com/oldmanstillcan" target="_blank" rel="noopener">Follow @oldmanstillcan on X</a>
+          </div>
+        </div>
+        <ul class="links" data-reveal>
+          <li><a href="https://x.com/oldmanstillcan" target="_blank" rel="noopener"><b>OMSC on X</b><span>@oldmanstillcan</span></a></li>
+          <li><a href="about.html"><b>About</b><span>The Origin</span></a></li>
+          <li><a href="philosophy.html"><b>Philosophy</b><span>The Code and the Loop</span></a></li>
+          <li><a href="https://aoktshirts.com" target="_blank" rel="noopener"><b>Shop AOK</b><span>aoktshirts.com</span></a></li>
+        </ul>
       </div>
+    </section>
+  </main>
 
-      <div class="framework-block">
-        <h3 class="framework-name">Health as Trinity</h3>
-        <p class="framework-desc">Body, mind, and heart. What we cultivate in our hearts and minds shapes our physical reality. Inner peace leads to outer strength. Unresolved internal struggles will always erode physical wellness.</p>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="brand" href="index.html" aria-label="OLDMANSTILLCAN, home">OLDMAN<span>STILL</span>CAN</a>
+        <nav aria-label="Footer">
+          <a href="https://x.com/oldmanstillcan" target="_blank" rel="noopener">X (@oldmanstillcan)</a>
+          <a href="https://aoktshirts.com" target="_blank" rel="noopener">Shop AOK</a>
+          <a href="about.html">About</a>
+        </nav>
       </div>
-    </div>
-
-    <div class="philosophy-closer reveal">
-      <p class="philosophy-pullquote" style="margin-bottom: 0;">"A gem cannot be polished without friction, nor a man perfected without trials."</p>
-    </div>
-  </section>
-
-  <!-- Products -->
-  <section class="products" id="products">
-    <div class="section-header reveal">
-      <span class="section-label">What We Make</span>
-      <h2 class="section-title">The Build</h2>
-      <div class="section-rule"></div>
-    </div>
-
-    <div class="products-grid reveal">
-      <div class="product-card">
-        <div class="product-icon">&spades;</div>
-        <h3 class="product-name">AOK T-Shirts</h3>
-        <p class="product-desc">FMA, Polynesian, Crypto, OMSC, Combat Sports apparel.</p>
-        <span class="product-status status-live">Live on Etsy</span>
-      </div>
-
-      <div class="product-card">
-        <div class="product-icon">&hearts;</div>
-        <h3 class="product-name">Train For Life</h3>
-        <p class="product-desc">iOS health and readiness tracking. The OMSC system as a product.</p>
-        <span class="product-status status-building">In Development</span>
-      </div>
-
-      <div class="product-card">
-        <div class="product-icon">&diams;</div>
-        <h3 class="product-name">Lifestyle Goods</h3>
-        <p class="product-desc">Gift boxes. Laser-etched whiskey glasses. G.R.I.T. card deck. Journal boxes.</p>
-        <span class="product-status status-building">Coming Soon</span>
+      <div class="signoff">
+        <p>Life is Movement; Stillness is Death.</p>
+        <div aria-hidden="true"><svg class="suit" viewBox="0 0 100 100" aria-hidden="true"><use href="#club"/></svg><svg class="suit" viewBox="0 0 100 100" aria-hidden="true"><use href="#diamond"/></svg><svg class="suit" viewBox="0 0 100 100" aria-hidden="true"><use href="#spade"/></svg><svg class="suit" viewBox="0 0 100 100" aria-hidden="true"><use href="#heart"/></svg></div>
       </div>
     </div>
-
-    <div class="franchise-block reveal">
-      <h3 class="franchise-title">"Am I Too Old To..."</h3>
-      <p class="franchise-desc">The recurring video franchise. Rob lives the answer. AI, guitar, skateboard, weight training, business, coding — every episode is proof that the commandments work.</p>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta reveal">
-    <a class="cta-link" href="https://twitter.com/oldmanstillcan" target="_blank" rel="noopener noreferrer">
-      Follow @oldmanstillcan
-    </a>
-    <a class="cta-link" href="https://aoktshirts.com" target="_blank" rel="noopener noreferrer">
-      Shop AOK
-    </a>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-brand">OLDMAN<span>STILL</span>CAN</div>
-    <p class="signoff">Stay in Motion.</p>
-    <p class="footer-links">
-      <a href="https://oldmanstillcan.com">oldmanstillcan.com</a> &nbsp;&middot;&nbsp;
-      <a href="https://aoktshirts.com">AOK T-Shirts</a> &nbsp;&middot;&nbsp;
-      <a href="https://taoerwreckords.com">Taoer Wreckords</a>
-    </p>
   </footer>
-
-  <!-- Scripts -->
-  <script>
-    (function() {
-      // ── Rotating Quotes ──
-      var quotes = [
-        "Didn't feel like training today. Trained anyway. That's the whole system.",
-        "The industry stopped talking to you at 40. The work didn't.",
-        "Your fire doesn't need to be loud. It needs to stay lit.",
-        "If Monday scares you, your purpose ain't big enough.",
-        "In the space between what happens and what you choose to do next \u2014 that's where your power lives.",
-        "Everyone is asking if AI will take their job. I'm asking what I can build with it today.",
-        "Maximus isn't chasing youth. He's chasing truth. And truth don't age.",
-        "Old? Maybe. Done? Never.",
-        "The train doesn't run because it feels like it. The rails are the structure. It keeps moving.",
-        "You're not broken. You've been tested. Forged steel bears the marks of fire.",
-        "Self-recognition, not self-promotion. No one defines me but me.",
-        "The strength comes from endurance, not bravado. Almost tired, but steady.",
-        "Old Man Still CAN. Not 'I used to could.'",
-        "Comfort hides flaws. Pressure reveals structure.",
-        "The reps don't get easier. You get stronger.",
-        "Endurance isn't loud. It's built in silence, shown in results.",
-        "Recovery isn't a pause; it's part of the system.",
-        "The week doesn't need motivation. It needs movement.",
-        "Strength is built by what you don't carry into tomorrow.",
-        "Mental stillness is the fastest way to fall behind.",
-        "You're not weak. You're worn. There's a difference. Rest is allowed. Giving up isn't.",
-        "Fear means you're alive. Doubt means you're thinking. Keep moving.",
-        "I don't fight because I have to. I fight because I still can.",
-        "A gem cannot be polished without friction, nor a man perfected without trials.",
-        "Welcome back to the path. This walk isn't for the perfect. It's for the persistent."
-      ];
-      var el = document.getElementById('rotating-quote');
-      var i = 0;
-
-      function next() {
-        el.classList.add('fade-out');
-        setTimeout(function() {
-          i = (i + 1) % quotes.length;
-          el.textContent = quotes[i];
-          el.classList.remove('fade-out');
-        }, 600);
-      }
-
-      setInterval(next, 6000);
-
-      // ── Scroll Reveal ──
-      var reveals = document.querySelectorAll('.reveal');
-      var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      });
-
-      reveals.forEach(function(el) {
-        observer.observe(el);
-      });
-
-      // ── Nav shrink on scroll ──
-      var nav = document.getElementById('nav');
-      var lastScroll = 0;
-      window.addEventListener('scroll', function() {
-        var y = window.pageYOffset || document.documentElement.scrollTop;
-        if (y > 80) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
-        lastScroll = y;
-      }, { passive: true });
-    })();
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
